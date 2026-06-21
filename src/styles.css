@@ -175,3 +175,33 @@
 @utility animate-marquee {
   animation: lr-marquee 40s linear infinite;
 }
+
+@utility input {
+  width: 100%;
+  border-radius: 9999px;
+  border: 1px solid var(--color-border);
+  background: var(--color-background);
+  padding: 0.75rem 1.125rem;
+  font-size: 14px;
+  color: var(--color-foreground);
+  transition: border-color 200ms, box-shadow 200ms;
+  &:focus { outline: none; border-color: var(--color-foreground); box-shadow: 0 0 0 3px oklch(0 0 0 / 0.06); }
+}
+@utility btn-primary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: 3rem; padding-inline: 1.75rem; border-radius: 9999px;
+  background: var(--color-primary); color: var(--color-primary-foreground);
+  font-size: 14px; font-weight: 600;
+  transition: opacity 200ms, transform 200ms;
+  &:hover { opacity: 0.92; }
+  &:disabled { opacity: 0.5; cursor: not-allowed; }
+}
+@utility btn-secondary {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  height: 3rem; padding-inline: 1.75rem; border-radius: 9999px;
+  background: transparent; color: var(--color-foreground);
+  border: 1px solid var(--color-border);
+  font-size: 14px; font-weight: 600;
+  transition: background 200ms;
+  &:hover { background: var(--color-muted); }
+}
