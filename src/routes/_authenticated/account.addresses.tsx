@@ -23,7 +23,7 @@ const Schema = z.object({
   district: z.string().min(2),
   postal_code: z.string().min(3),
   address_line: z.string().min(5),
-  is_default: z.boolean().default(false),
+  is_default: z.boolean(),
 });
 type FormT = z.infer<typeof Schema>;
 
