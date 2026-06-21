@@ -1,5 +1,6 @@
 import heroJersey from "@/assets/hero-jersey.jpg";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 export function Hero() {
   return (
