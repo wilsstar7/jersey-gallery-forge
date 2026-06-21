@@ -1,11 +1,22 @@
 import { useEffect, useState } from "react";
 import { Search, Heart, ShoppingBag, User, Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
-const LINKS = ["Home", "Shop", "New Arrival", "Vintage", "Club", "National Team", "About", "Blog"];
+const LINKS: { label: string; to: string; search?: Record<string, string> }[] = [
+  { label: "Home", to: "/" },
+  { label: "Shop", to: "/shop" },
+  { label: "New Arrival", to: "/shop", search: { flag: "new" } },
+  { label: "Vintage", to: "/shop", search: { flag: "vintage" } },
+  { label: "Lacak Pesanan", to: "/track" },
+  { label: "About", to: "/about" },
+  { label: "FAQ", to: "/faq" },
+  { label: "Contact", to: "/contact" },
+];
 
-export function Nav() {
+export function Nav({ forceSolid = false }: { forceSolid?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const solid = forceSolid || scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
