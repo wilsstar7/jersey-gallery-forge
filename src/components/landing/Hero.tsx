@@ -1,5 +1,6 @@
 import heroJersey from "@/assets/hero-jersey.jpg";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
 export function Hero() {
   return (
@@ -33,13 +34,13 @@ export function Hero() {
             </p>
 
             <div className="mt-10 flex flex-wrap items-center gap-3">
-              <a href="#shop" className="group inline-flex items-center gap-2 bg-white text-ink px-7 py-4 rounded-full text-[14px] font-semibold hover:bg-[var(--gold)] transition-colors">
+              <Link to="/shop" className="group inline-flex items-center gap-2 bg-white text-ink px-7 py-4 rounded-full text-[14px] font-semibold hover:bg-[var(--gold)] transition-colors">
                 Belanja Sekarang
                 <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" strokeWidth={2} />
-              </a>
-              <a href="#vintage" className="inline-flex items-center gap-2 border border-white/25 text-white px-7 py-4 rounded-full text-[14px] font-semibold hover:bg-white/10 transition-colors">
+              </Link>
+              <Link to="/shop" search={{ flag: "vintage" } as any} className="inline-flex items-center gap-2 border border-white/25 text-white px-7 py-4 rounded-full text-[14px] font-semibold hover:bg-white/10 transition-colors">
                 Lihat Koleksi Vintage
-              </a>
+              </Link>
             </div>
 
             <dl className="mt-14 grid grid-cols-3 gap-6 max-w-lg border-t border-white/15 pt-8">

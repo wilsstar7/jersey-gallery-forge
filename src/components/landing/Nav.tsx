@@ -1,11 +1,22 @@
 import { useEffect, useState } from "react";
 import { Search, Heart, ShoppingBag, User, Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 
-const LINKS = ["Home", "Shop", "New Arrival", "Vintage", "Club", "National Team", "About", "Blog"];
+const LINKS: { label: string; to: string; search?: Record<string, string> }[] = [
+  { label: "Home", to: "/" },
+  { label: "Shop", to: "/shop" },
+  { label: "New Arrival", to: "/shop", search: { flag: "new" } },
+  { label: "Vintage", to: "/shop", search: { flag: "vintage" } },
+  { label: "Lacak Pesanan", to: "/track" },
+  { label: "About", to: "/about" },
+  { label: "FAQ", to: "/faq" },
+  { label: "Contact", to: "/contact" },
+];
 
-export function Nav() {
+export function Nav({ forceSolid = false }: { forceSolid?: boolean }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const solid = forceSolid || scrolled;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
@@ -17,42 +28,41 @@ export function Nav() {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled
+        solid
           ? "bg-background/95 backdrop-blur-md border-b border-border text-foreground"
           : "bg-transparent text-white"
       }`}
     >
       <div className="container-swiss grid grid-cols-[auto_1fr_auto] items-center gap-6 py-4 md:py-5">
-        <a href="#" className="flex items-center gap-2 shrink-0">
+        <Link to="/" className="flex items-center gap-2 shrink-0">
           <span className="grid h-9 w-9 place-items-center bg-primary text-primary-foreground text-[11px] font-black tracking-tighter">
             TLR
           </span>
           <span className="hidden sm:inline text-[15px] font-bold tracking-tight">The Locker Room</span>
-        </a>
+        </Link>
 
         <nav className="hidden lg:flex items-center justify-center gap-7 text-[13px] font-medium tracking-wide">
           {LINKS.map((l) => (
-            <a key={l} href="#" className="relative hover:opacity-70 transition-opacity">{l}</a>
+            <Link key={l.label} to={l.to} search={l.search as any} className="relative hover:opacity-70 transition-opacity">{l.label}</Link>
           ))}
         </nav>
 
         <div className="flex items-center gap-1 sm:gap-2 shrink-0">
-          <button aria-label="Search" className="p-2 hover:opacity-70 transition">
+          <Link to="/shop" aria-label="Search" className="p-2 hover:opacity-70 transition">
             <Search className="h-[18px] w-[18px]" strokeWidth={1.5} />
-          </button>
-          <button aria-label="Wishlist" className="hidden sm:block p-2 hover:opacity-70 transition">
+          </Link>
+          <Link to="/wishlist" aria-label="Wishlist" className="hidden sm:block p-2 hover:opacity-70 transition">
             <Heart className="h-[18px] w-[18px]" strokeWidth={1.5} />
-          </button>
-          <button aria-label="Cart" className="relative p-2 hover:opacity-70 transition">
+          </Link>
+          <Link to="/cart" aria-label="Cart" className="relative p-2 hover:opacity-70 transition">
             <ShoppingBag className="h-[18px] w-[18px]" strokeWidth={1.5} />
-            <span className="absolute -top-0.5 -right-0.5 grid h-4 w-4 place-items-center rounded-full bg-[var(--gold)] text-[10px] font-bold text-ink">3</span>
-          </button>
-          <button aria-label="Login" className="hidden sm:block p-2 hover:opacity-70 transition">
+          </Link>
+          <Link to="/account" aria-label="Akun" className="hidden sm:block p-2 hover:opacity-70 transition">
             <User className="h-[18px] w-[18px]" strokeWidth={1.5} />
-          </button>
-          <a href="#shop" className="ml-2 hidden md:inline-flex items-center bg-primary text-primary-foreground px-5 py-2.5 text-[13px] font-semibold rounded-full hover:opacity-90 transition">
+          </Link>
+          <Link to="/shop" className="ml-2 hidden md:inline-flex items-center bg-primary text-primary-foreground px-5 py-2.5 text-[13px] font-semibold rounded-full hover:opacity-90 transition">
             Belanja Sekarang
-          </a>
+          </Link>
           <button aria-label="Menu" className="lg:hidden p-2" onClick={() => setOpen((s) => !s)}>
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -63,13 +73,13 @@ export function Nav() {
         <div className="lg:hidden bg-background text-foreground border-t border-border">
           <div className="container-swiss flex flex-col gap-1 py-4">
             {LINKS.map((l) => (
-              <a key={l} href="#" className="py-3 text-[15px] font-medium border-b border-border last:border-0" onClick={() => setOpen(false)}>
-                {l}
-              </a>
+              <Link key={l.label} to={l.to} search={l.search as any} className="py-3 text-[15px] font-medium border-b border-border last:border-0" onClick={() => setOpen(false)}>
+                {l.label}
+              </Link>
             ))}
-            <a href="#shop" className="mt-4 inline-flex justify-center bg-primary text-primary-foreground px-5 py-3 text-[14px] font-semibold rounded-full">
+            <Link to="/shop" className="mt-4 inline-flex justify-center bg-primary text-primary-foreground px-5 py-3 text-[14px] font-semibold rounded-full" onClick={() => setOpen(false)}>
               Belanja Sekarang
-            </a>
+            </Link>
           </div>
         </div>
       )}
