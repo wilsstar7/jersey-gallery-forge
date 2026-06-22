@@ -198,7 +198,7 @@ export const listAdminProducts = createServerFn({ method: "POST" })
       { count: "exact" }
     );
     if (data.search) q = q.ilike("name", `%${data.search}%`);
-    if (data.status) q = q.eq("status", data.status);
+    if (data.status) q = q.eq("status", data.status as any);
     const from = (data.page - 1) * data.perPage;
     q = q.order("created_at", { ascending: false }).range(from, from + data.perPage - 1);
     const { data: rows, count, error } = await q;
