@@ -26,6 +26,8 @@ function AccountLayout() {
   const path = useRouterState({ select: (s) => s.location.pathname });
   const navigate = useNavigate();
   const qc = useQueryClient();
+  const adminFn = useServerFn(checkIsAdmin);
+  const adminQ = useQuery({ queryKey: ["isAdmin"], queryFn: () => adminFn(), staleTime: 60_000 });
 
   const signOut = async () => {
     await qc.cancelQueries();
