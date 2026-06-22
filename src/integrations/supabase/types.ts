@@ -314,6 +314,7 @@ export type Database = {
           tracking_number: string | null
           updated_at: string
           user_id: string | null
+          voucher_code: string | null
         }
         Insert: {
           address_line: string
@@ -344,6 +345,7 @@ export type Database = {
           tracking_number?: string | null
           updated_at?: string
           user_id?: string | null
+          voucher_code?: string | null
         }
         Update: {
           address_line?: string
@@ -374,6 +376,7 @@ export type Database = {
           tracking_number?: string | null
           updated_at?: string
           user_id?: string | null
+          voucher_code?: string | null
         }
         Relationships: []
       }
@@ -663,23 +666,41 @@ export type Database = {
       }
       store_settings: {
         Row: {
+          address: string | null
           bank_accounts: Json
+          banner_message: string | null
+          email: string | null
           id: number
+          operating_hours: string | null
           payment_deadline_hours: number
+          payment_instructions: string | null
+          phone: string | null
           store_name: string
           updated_at: string
         }
         Insert: {
+          address?: string | null
           bank_accounts?: Json
+          banner_message?: string | null
+          email?: string | null
           id?: number
+          operating_hours?: string | null
           payment_deadline_hours?: number
+          payment_instructions?: string | null
+          phone?: string | null
           store_name?: string
           updated_at?: string
         }
         Update: {
+          address?: string | null
           bank_accounts?: Json
+          banner_message?: string | null
+          email?: string | null
           id?: number
+          operating_hours?: string | null
           payment_deadline_hours?: number
+          payment_instructions?: string | null
+          phone?: string | null
           store_name?: string
           updated_at?: string
         }
@@ -703,6 +724,99 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      voucher_redemptions: {
+        Row: {
+          amount: number
+          created_at: string
+          id: string
+          order_id: string
+          user_id: string | null
+          voucher_id: string
+        }
+        Insert: {
+          amount: number
+          created_at?: string
+          id?: string
+          order_id: string
+          user_id?: string | null
+          voucher_id: string
+        }
+        Update: {
+          amount?: number
+          created_at?: string
+          id?: string
+          order_id?: string
+          user_id?: string | null
+          voucher_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "voucher_redemptions_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: false
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "voucher_redemptions_voucher_id_fkey"
+            columns: ["voucher_id"]
+            isOneToOne: false
+            referencedRelation: "vouchers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      vouchers: {
+        Row: {
+          code: string
+          created_at: string
+          description: string | null
+          ends_at: string | null
+          id: string
+          is_active: boolean
+          max_discount: number | null
+          min_subtotal: number
+          starts_at: string | null
+          type: Database["public"]["Enums"]["voucher_type"]
+          updated_at: string
+          usage_limit: number | null
+          used_count: number
+          value: number
+        }
+        Insert: {
+          code: string
+          created_at?: string
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          max_discount?: number | null
+          min_subtotal?: number
+          starts_at?: string | null
+          type?: Database["public"]["Enums"]["voucher_type"]
+          updated_at?: string
+          usage_limit?: number | null
+          used_count?: number
+          value: number
+        }
+        Update: {
+          code?: string
+          created_at?: string
+          description?: string | null
+          ends_at?: string | null
+          id?: string
+          is_active?: boolean
+          max_discount?: number | null
+          min_subtotal?: number
+          starts_at?: string | null
+          type?: Database["public"]["Enums"]["voucher_type"]
+          updated_at?: string
+          usage_limit?: number | null
+          used_count?: number
+          value?: number
         }
         Relationships: []
       }
@@ -770,6 +884,14 @@ export type Database = {
         }
         Returns: boolean
       }
+      validate_voucher: {
+        Args: { _code: string; _subtotal: number }
+        Returns: {
+          discount: number
+          message: string
+          voucher_id: string
+        }[]
+      }
     }
     Enums: {
       app_role: "customer" | "admin"
@@ -798,6 +920,7 @@ export type Database = {
       product_status: "draft" | "active" | "archived"
       product_version: "player" | "fan" | "retro" | "vintage"
       proof_status: "pending" | "approved" | "rejected"
+      voucher_type: "percent" | "fixed"
     }
     CompositeTypes: {
       [_ in never]: never
@@ -954,6 +1077,7 @@ export const Constants = {
       product_status: ["draft", "active", "archived"],
       product_version: ["player", "fan", "retro", "vintage"],
       proof_status: ["pending", "approved", "rejected"],
+      voucher_type: ["percent", "fixed"],
     },
   },
 } as const
