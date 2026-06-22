@@ -53,6 +53,11 @@ function AccountLayout() {
                   </Link>
                 );
               })}
+              {adminQ.data?.isAdmin && (
+                <Link to="/admin" className="mt-2 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium bg-amber-100 text-amber-900 hover:bg-amber-200">
+                  <ShieldCheck className="h-4 w-4" /> Admin Dashboard
+                </Link>
+              )}
               <button onClick={signOut} className="mt-2 flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-destructive hover:bg-destructive/10">
                 <LogOut className="h-4 w-4" /> Keluar
               </button>
